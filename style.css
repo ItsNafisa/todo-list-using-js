@@ -1,0 +1,210 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Roboto', sans-serif;
+    
+}
+.container{
+    
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 10px;
+    position: relative;
+}
+
+@media(min-width:768px){
+   
+.container{
+    width: 750px;
+}
+}
+
+@media(min-width:992px){
+ 
+.container{
+    width: 970px;
+}
+
+}
+@media(min-width:1200px){
+.container{
+    width: 1170px;
+}
+}
+body{
+    background-color: #123;
+}
+.content .container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.content::before{
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+height: 100%;
+width: 100%;
+background-color: rgba(0, 0, 0, 0.436);
+z-index: 5;
+display: none;
+}
+.content.active::before {
+  display: block;
+}
+.content .container .card{
+    margin-top: 150px;
+    background-color: white;
+    color: black;
+    padding: 30px;
+    border-radius: 12px;
+}
+.content .container .card .head{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.content .container .card .head img{
+width: 30px;
+}
+.content .container .card .head h2{
+font-size: 35px;
+font-weight: bold;
+}
+.content .container .card .form{
+margin-top: 20px;
+}
+.content .container .card .form input{
+padding: 7px 0;
+width: 300px;
+outline: 0;
+}
+.content .container .card .form button{
+background-color: teal;
+color: white;
+padding: 10px 20px;
+border-radius: 9px;
+border: 0;
+margin-left: 4px;
+cursor: pointer;
+}
+@media(max-width:500px){
+    .content .container .card .form button{
+        margin-top: 15px;
+    }
+}
+.task-list{
+margin-top: 20px;
+}
+.task-list li{
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+}
+.task-list li .circle{
+    height: 20px;
+    width: 20px;
+    border-radius: 100%;
+    border: 2px solid black;
+    margin-right: 12px;
+    cursor: pointer;
+    position: relative;
+    padding: 8px;
+    /* background-color: rebeccapurple; */
+}
+.task-list li .circle i{
+    position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+display: none;
+pointer-events: none;
+}
+
+.task-list li .action{
+  position: absolute;
+    right: 8px;
+    top: 5px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+}
+.task-list li .deleteBtn{
+    font-size: 14px;
+    cursor: pointer;
+    color: red;
+    margin-right: 7px;
+}
+.task-list li .editBtn{
+    font-size: 14px;
+    cursor: pointer;
+    color: teal;
+}
+.task-list li h3.check{
+    text-decoration: line-through;
+}
+/* no data text */
+h4{
+    font-weight: normal;
+    color: red;
+    margin: 10px 0;
+    font-size: 15px;
+    display: none;
+}
+/* edit task */
+.editCard{
+    background-color: white;
+    color: black;
+    height: 200px;
+    width: 90%;
+   max-width: 400px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 10;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.editCard h3{
+    text-align: left;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+.editCard input{
+    width: 250px;
+    padding: 10px;
+    outline: 0;
+}
+.editCard input::placeholder{
+    color: #999;         
+    font-size: 14px;      
+    font-style: italic;   
+    opacity: 1;
+}
+.editCard .cancel{
+    margin-top: 15px;
+    background-color: red;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    font-size: 20px;
+}
+.editCard .update{
+    margin-top: 15px;
+    background-color: teal;
+    color: white;
+    padding: 9px 15px;
+     border: none;
+     margin-right: 10px;
+      font-size: 20px;
+}
